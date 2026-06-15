@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://q5ahqr65dqng"]
+
+[ext_resource type="Script" uid="uid://bnk4q177pfy2r" path="res://scripts/splash.gd" id="1_86pdq"]
+[ext_resource type="Texture2D" uid="uid://1tfjlrmr3dlu" path="res://assets/ulstu.png" id="2_10vqf"]
+[ext_resource type="Texture2D" uid="uid://c2s5b4ccgsjhj" path="res://assets/icons/icon.svg" id="3_4rrho"]
+
+[node name="splash" type="Control" unique_id=346818470]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 480.0
+offset_bottom = 270.0
+script = ExtResource("1_86pdq")
+
+[node name="BlackScreen" type="ColorRect" parent="." unique_id=161341214]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="LogoContainer" type="Control" parent="." unique_id=1574880377]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="studio_logo" type="TextureRect" parent="LogoContainer" unique_id=760708656]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_10vqf")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="engine_logo" type="TextureRect" parent="LogoContainer" unique_id=1677585859]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_4rrho")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="warning_panel" type="Panel" parent="LogoContainer" unique_id=2044992927]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="warning_title" type="Label" parent="LogoContainer/warning_panel" unique_id=72068129]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 10.0
+offset_right = 100.0
+offset_bottom = 35.0
+grow_horizontal = 2
+text = "⚠️ ВНИМАНИЕ ⚠️"
+horizontal_alignment = 1
+
+[node name="warning_text" type="Label" parent="LogoContainer/warning_panel" unique_id=1659595227]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -40.0
+offset_right = 200.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Данное произведение является художественным вымыслом.
+
+Все совпадения с реальными людьми и событиями случайны.
+
+Рекомендуемый возраст: 16+"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="continue_hint" type="Label" parent="LogoContainer/warning_panel" unique_id=1366241890]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -30.0
+offset_right = 120.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "▶ Нажмите любую клавишу"
+horizontal_alignment = 1
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=147889462]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Timer" type="Timer" parent="." unique_id=1784361994]
+wait_time = 20.0

@@ -1,0 +1,230 @@
+{
+  "interrogation_main": {
+	"title": "Допрос Максима",
+	"start_node": "intro",
+	"nodes": {
+	  "intro": {
+		"speaker": "Максим",
+		"text": "(сидит, опустив голову) Я... я ничего не делал. Зачем вы меня привели?",
+		"emotion": "worry",
+		"next": "first_choice"
+	  },
+	  "first_choice": {
+		"speaker": "Следователь",
+		"text": "Что ты скажешь?",
+		"player_choice": true,
+		"next": null
+	  },
+	  "calm_branch": {
+		"speaker": "Максим",
+		"text": "(поднимает глаза) Я был у старого склада... Я часто там бываю, там тихо.",
+		"emotion": "worry",
+		"next": "question_1"
+	  },
+	  "strict_branch": {
+		"speaker": "Максим",
+		"text": "(вздрагивает) Ну был... а что? Там ничего запретного нет. Я просто сидел.",
+		"emotion": "panic",
+		"next": "question_1"
+	  },
+	  "aggressive_branch": {
+		"speaker": "Максим",
+		"text": "(сжимается) Не кричите на меня! Я ничего не делал!",
+		"emotion": "shutdown",
+		"next": "question_1"
+	  },
+	  "question_1": {
+		"speaker": "Следователь",
+		"text": "Камеры показали, что ты был не один. Кто был с тобой?",
+		"next": "second_choice"
+	  },
+	  "second_choice": {
+		"speaker": "Следователь",
+		"text": "Что ты скажешь?",
+		"player_choice": true,
+		"next": null
+	  },
+	  "alone_answer": {
+		"speaker": "Максим",
+		"text": "Я был один... всегда один...",
+		"emotion": "panic",
+		"next": "evidence_1"
+	  },
+	  "brother_answer": {
+		"speaker": "Максим",
+		"text": "(шепотом) С братом... Денисом. Но он тут ни при чём!",
+		"emotion": "panic",
+		"next": "brother_question"
+	  },
+	  "friend_answer": {
+		"speaker": "Максим",
+		"text": "С другом... но я не скажу кто!",
+		"emotion": "shutdown",
+		"next": "evidence_1"
+	  },
+	  "brother_question": {
+		"speaker": "Следователь",
+		"text": "Расскажи подробнее о брате. Где он?",
+		"next": "brother_info"
+	  },
+	  "brother_info": {
+		"speaker": "Максим",
+		"text": "Денис старше... у него есть знакомые. Он иногда... нелегально подрабатывает.",
+		"emotion": "panic",
+		"next": "evidence_1"
+	  },
+	  "evidence_1": {
+		"speaker": "Следователь",
+		"text": "В твоём рюкзаке нашли заколку Кати. Откуда она?",
+		"next": "evidence_choice"
+	  },
+	  "evidence_choice": {
+		"speaker": "Следователь",
+		"text": "Что ты скажешь?",
+		"player_choice": true,
+		"next": null
+	  },
+	  "found_answer": {
+		"speaker": "Максим",
+		"text": "Я не знаю... может, случайно зацепилась...",
+		"emotion": "panic",
+		"next": "question_2"
+	  },
+	  "truth_answer": {
+		"speaker": "Максим",
+		"text": "(плачет) Денис дал её мне... сказал держать... я не знал, что это улика!",
+		"emotion": "broken",
+		"next": "truth_reaction"
+	  },
+	  "truth_reaction": {
+		"speaker": "Следователь",
+		"text": "Где сейчас Денис?",
+		"next": "truth_continue"
+	  },
+	  "truth_continue": {
+		"speaker": "Максим",
+		"text": "Он уехал... сказал, вернётся через пару дней. Не знаю куда!",
+		"emotion": "broken",
+		"next": "question_2"
+	  },
+	  "question_2": {
+		"speaker": "Следователь",
+		"text": "Где Катя? Каждая минута на счету.",
+		"next": "final_choice"
+	  },
+	  "final_choice": {
+		"speaker": "Следователь",
+		"text": "Что ты скажешь?",
+		"player_choice": true,
+		"next": null
+	  },
+	  "ending_good": {
+		"speaker": "Максим",
+		"text": "В подвале старого склада... Улица Лесная, дом 15... Красная дверь...",
+		"emotion": "broken",
+		"next": "end_good"
+	  },
+	  "end_good": {
+		"speaker": "Система",
+		"text": "✅ ХОРОШАЯ КОНЦОВКА\n\nКатя найдена живой! Денис задержан.\nДело раскрыто!",
+		"ending": true
+	  },
+	  "ending_partial": {
+		"speaker": "Максим",
+		"text": "Она на складе... одна... Денис уехал, ключ у него...",
+		"emotion": "panic",
+		"next": "end_partial"
+	  },
+	  "end_partial": {
+		"speaker": "Система",
+		"text": "⚠️ ЧАСТИЧНАЯ КОНЦОВКА\n\nКатя найдена, но Денис скрылся.",
+		"ending": true
+	  },
+	  "ending_bad": {
+		"speaker": "Максим",
+		"text": "(молчит, закрывает лицо руками, ничего не говорит)",
+		"emotion": "shutdown",
+		"next": "end_bad"
+	  },
+	  "end_bad": {
+		"speaker": "Система",
+		"text": "❌ ПЛОХАЯ КОНЦОВКА\n\nКатя не найдена. Дело не раскрыто.",
+		"ending": true
+	  }
+	},
+	"options": [
+	  {
+		"text": "📋 Спокойно: Расскажи, где ты был. Я хочу помочь.",
+		"trust_change": 15,
+		"stress_change": -10,
+		"branch": "calm_branch"
+	  },
+	  {
+		"text": "⚠️ Строго: Говори правду! Улики против тебя.",
+		"trust_change": -5,
+		"stress_change": 10,
+		"branch": "strict_branch"
+	  },
+	  {
+		"text": "🔴 Агрессивно: Где девочка?! Быстро отвечай!",
+		"trust_change": -15,
+		"stress_change": 20,
+		"branch": "aggressive_branch"
+	  }
+	],
+	"options_second": [
+	  {
+		"text": "Ты был не один. Назови имя.",
+		"trust_change": -5,
+		"stress_change": 5,
+		"branch": "alone_answer"
+	  },
+	  {
+		"text": "Я знаю, что ты был с братом. Рассказывай.",
+		"trust_change": 10,
+		"stress_change": -5,
+		"branch": "brother_answer"
+	  },
+	  {
+		"text": "Если не скажешь, будет хуже.",
+		"trust_change": -10,
+		"stress_change": 15,
+		"branch": "friend_answer"
+	  }
+	],
+	"options_evidence": [
+	  {
+		"text": "Случайно? Это серьёзное дело.",
+		"trust_change": -10,
+		"stress_change": 15,
+		"branch": "found_answer"
+	  },
+	  {
+		"text": "(мягко) Я верю, что ты не виноват. Помоги мне найти правду.",
+		"trust_change": 20,
+		"stress_change": -10,
+		"branch": "truth_answer"
+	  }
+	],
+	"options_final": [
+	  {
+		"text": "(спокойно) Ты можешь спасти её. Где Катя?",
+		"trust_change": 15,
+		"stress_change": -20,
+		"branch": "ending_good"
+	  },
+	  {
+		"text": "(строго) Где она? Хватит молчать!",
+		"trust_change": -5,
+		"stress_change": 10,
+		"branch": "ending_partial"
+	  },
+	  {
+		"text": "(зло) Ты соучастник! Посадим и тебя!",
+		"trust_change": -30,
+		"stress_change": 30,
+		"branch": "ending_bad"
+	  }
+	]
+  }
+}

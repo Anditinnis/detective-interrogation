@@ -1,0 +1,21 @@
+# Godot generated files
+.import/
+export_presets.cfg
+.godot/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.sln
+*.csproj
+
+# Compiled files
+*.dll
+*.exe
+*.apk
+*.aab

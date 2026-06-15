@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://w1xam2o48bm0"]
+
+[ext_resource type="Script" uid="uid://d0qhdft0vtktw" path="res://scenes/interrogation_room.gd" id="1_qxs81"]
+[ext_resource type="Texture2D" uid="uid://dh4j8rdyks26p" path="res://assets/backgrounds/допросная2.png" id="2_8qb8f"]
+
+[node name="InterrogationRoom" type="Node2D" unique_id=1101657982]
+script = ExtResource("1_qxs81")
+
+[node name="Допросная2" type="Sprite2D" parent="." unique_id=460728795]
+position = Vector2(270, 131)
+texture = ExtResource("2_8qb8f")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1109104652]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.05, 0.1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Suspect" type="Sprite2D" parent="." unique_id=571597043]
+position = Vector2(234, 127.92)
+
+[node name="StressLabel" type="Label" parent="." unique_id=2067587890]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 60.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 12
+text = "😰"
+metadata/_edit_use_anchors_ = true
+
+[node name="StressBar" type="TextureProgressBar" parent="." unique_id=1625158507]
+offset_left = 35.0
+offset_top = 5.0
+offset_right = 150.0
+offset_bottom = 20.0
+value = 30.0
+metadata/_edit_use_anchors_ = true
+
+[node name="StressValue" type="Label" parent="." unique_id=391127949]
+offset_left = 155.0
+offset_top = 5.0
+offset_right = 180.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 10
+text = "30%"
+horizontal_alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TrustLabel" type="Label" parent="." unique_id=2063210371]
+offset_left = 5.0
+offset_top = 22.0
+offset_right = 60.0
+offset_bottom = 37.0
+theme_override_font_sizes/font_size = 12
+text = "🤝"
+metadata/_edit_use_anchors_ = true
+
+[node name="TrustBar" type="TextureProgressBar" parent="." unique_id=746619283]
+offset_left = 35.0
+offset_top = 22.0
+offset_right = 150.0
+offset_bottom = 37.0
+value = 50.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TrustValue" type="Label" parent="." unique_id=558992922]
+offset_left = 155.0
+offset_top = 22.0
+offset_right = 180.0
+offset_bottom = 37.0
+theme_override_font_sizes/font_size = 10
+text = "50%"
+horizontal_alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="EmotionLabel" type="Label" parent="." unique_id=1155601963]
+modulate = Color(0.9, 0.8, 0.5, 1)
+offset_left = 5.0
+offset_top = 42.0
+offset_right = 180.0
+offset_bottom = 57.0
+theme_override_font_sizes/font_size = 10
+text = "🎭 Спокоен"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="DialoguePanel" type="Panel" parent="." unique_id=1671248272]
+custom_minimum_size = Vector2(440, 55)
+offset_left = 20.0
+offset_top = 134.0
+offset_right = 460.0
+offset_bottom = 189.0
+
+[node name="DialogueText" type="RichTextLabel" parent="DialoguePanel" unique_id=2037459034]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+theme_override_font_sizes/normal_font_size = 11
+
+[node name="NextButton" type="Button" parent="." unique_id=984156950]
+offset_left = 435.0
+offset_top = 142.0
+offset_right = 455.0
+offset_bottom = 164.0
+theme_override_font_sizes/font_size = 10
+text = "▶"
+
+[node name="OptionsPanel" type="Panel" parent="." unique_id=224606293]
+custom_minimum_size = Vector2(440, 70)
+offset_left = 20.0
+offset_top = 194.0
+offset_right = 460.0
+offset_bottom = 264.0
+
+[node name="OptionsContainer" type="VBoxContainer" parent="OptionsPanel" unique_id=1279898873]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+
+; ============================================
+; ПАПКА С ДЕЛОМ (ДОСЬЕ)
+; ============================================
+
+[node name="CaseFile" type="Area2D" parent="."]
+position = Vector2(400, 200)
+
+[node name="CaseFileSprite" type="Sprite2D" parent="CaseFile"]
+position = Vector2(0, 0)
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.8, 0.6, 0.3, 1)
+
+[node name="CaseFileCollision" type="CollisionShape2D" parent="CaseFile"]
+position = Vector2(0, 0)
+
+[node name="CaseFileLabel" type="Label" parent="CaseFile"]
+position = Vector2(-20, -35)
+text = "📁 ДЕЛО №173"
+theme_override_font_sizes/font_size = 12
+visible = false
+
+[node name="CaseFileInteraction" type="Label" parent="CaseFile"]
+position = Vector2(-25, -55)
+text = "[E] ОТКРЫТЬ ДОСЬЕ"
+theme_override_font_sizes/font_size = 10
+modulate = Color(1, 1, 0.5, 1)
+visible = false
+

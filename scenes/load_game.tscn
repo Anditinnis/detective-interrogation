@@ -1,0 +1,304 @@
+[gd_scene format=3 uid="uid://cfipfdkv23jkt"]
+
+[ext_resource type="Script" uid="uid://c8bres3neaij1" path="res://scripts/load_game.gd" id="1_32anb"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=70330472]
+script = ExtResource("1_32anb")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1558876310]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.05, 0.1, 0.98)
+
+[node name="Panel" type="Panel" parent="." unique_id=231951820]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="Panel" unique_id=1657116349]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 5.0
+offset_right = 80.0
+offset_bottom = 30.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 14
+text = "ЗАГРУЗКА ИГРЫ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainContainer" type="HBoxContainer" parent="Panel" unique_id=735280774]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 38.0
+offset_right = -8.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="SlotsContainer" type="HBoxContainer" parent="Panel/MainContainer" unique_id=805543438]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Slot1" type="PanelContainer" parent="Panel/MainContainer/SlotsContainer" unique_id=805543439]
+custom_minimum_size = Vector2(100, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MainContainer/SlotsContainer/Slot1" unique_id=468627608]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="SlotTitle" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot1/VBoxContainer" unique_id=302673801]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "ЯЧЕЙКА 1"
+horizontal_alignment = 1
+
+[node name="SceneName" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot1/VBoxContainer" unique_id=433445390]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="DateTime" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot1/VBoxContainer" unique_id=1315675772]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot1/VBoxContainer" unique_id=1463651760]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+horizontal_alignment = 1
+
+[node name="EmptyLabel" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot1/VBoxContainer" unique_id=1389648073]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "📭"
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot1/VBoxContainer" unique_id=1132640006]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "СОХРАНИТЬ"
+horizontal_alignment = 1
+
+[node name="Slot2" type="PanelContainer" parent="Panel/MainContainer/SlotsContainer" unique_id=726701152]
+custom_minimum_size = Vector2(100, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MainContainer/SlotsContainer/Slot2" unique_id=1309403271]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="SlotTitle" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot2/VBoxContainer" unique_id=91188048]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "ЯЧЕЙКА 2"
+horizontal_alignment = 1
+
+[node name="SceneName" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot2/VBoxContainer" unique_id=528622498]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="DateTime" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot2/VBoxContainer" unique_id=1953085541]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot2/VBoxContainer" unique_id=1742862177]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+horizontal_alignment = 1
+
+[node name="EmptyLabel" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot2/VBoxContainer" unique_id=1823610183]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "📭"
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot2/VBoxContainer" unique_id=1854947542]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "СОХРАНИТЬ"
+horizontal_alignment = 1
+
+[node name="Slot3" type="PanelContainer" parent="Panel/MainContainer/SlotsContainer" unique_id=1825542043]
+custom_minimum_size = Vector2(100, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MainContainer/SlotsContainer/Slot3" unique_id=1193995139]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="SlotTitle" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot3/VBoxContainer" unique_id=744140823]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "ЯЧЕЙКА 3"
+horizontal_alignment = 1
+
+[node name="SceneName" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot3/VBoxContainer" unique_id=173848295]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="DateTime" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot3/VBoxContainer" unique_id=1428595209]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot3/VBoxContainer" unique_id=1203274473]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+horizontal_alignment = 1
+
+[node name="EmptyLabel" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot3/VBoxContainer" unique_id=874432397]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "📭"
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="Panel/MainContainer/SlotsContainer/Slot3/VBoxContainer" unique_id=1776019160]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "СОХРАНИТЬ"
+horizontal_alignment = 1
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="Panel/MainContainer" unique_id=49921401]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="PlayButton1" type="Button" parent="Panel/MainContainer/ButtonsContainer" unique_id=473725914]
+custom_minimum_size = Vector2(70, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "ИГР 1"
+
+[node name="SaveButton1" type="Button" parent="Panel/MainContainer/ButtonsContainer" unique_id=1963375540]
+custom_minimum_size = Vector2(70, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "СОХР 1"
+
+[node name="DeleteButton1" type="Button" parent="Panel/MainContainer/ButtonsContainer" unique_id=1863054689]
+custom_minimum_size = Vector2(70, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "УДАЛ 1"
+
+[node name="Separator1" type="HSeparator" parent="Panel/MainContainer/ButtonsContainer" unique_id=388282149]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="PlayButton2" type="Button" parent="Panel/MainContainer/ButtonsContainer" unique_id=1179118954]
+custom_minimum_size = Vector2(70, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "ИГР 2"
+
+[node name="SaveButton2" type="Button" parent="Panel/MainContainer/ButtonsContainer" unique_id=1884411525]
+custom_minimum_size = Vector2(70, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "СОХР 2"
+
+[node name="DeleteButton2" type="Button" parent="Panel/MainContainer/ButtonsContainer" unique_id=618890100]
+custom_minimum_size = Vector2(70, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "УДАЛ 2"
+
+[node name="Separator2" type="HSeparator" parent="Panel/MainContainer/ButtonsContainer" unique_id=829502197]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="PlayButton3" type="Button" parent="Panel/MainContainer/ButtonsContainer" unique_id=831898593]
+custom_minimum_size = Vector2(70, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "ИГР 3"
+
+[node name="SaveButton3" type="Button" parent="Panel/MainContainer/ButtonsContainer" unique_id=1267147915]
+custom_minimum_size = Vector2(70, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "СОХР 3"
+
+[node name="DeleteButton3" type="Button" parent="Panel/MainContainer/ButtonsContainer" unique_id=298552970]
+custom_minimum_size = Vector2(70, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "УДАЛ 3"
+
+[node name="ButtonsPanel" type="HBoxContainer" parent="Panel" unique_id=1479115545]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -40.0
+offset_right = 80.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="BackButton" type="Button" parent="Panel/ButtonsPanel" unique_id=107519119]
+custom_minimum_size = Vector2(70, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "НАЗАД"
+
+[node name="NewGameButton" type="Button" parent="Panel/ButtonsPanel" unique_id=616267544]
+custom_minimum_size = Vector2(70, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "НОВАЯ"
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=1550440388]
+oversampling_override = 1.0
+title = "Подтверждение"
+
+[node name="InfoDialog" type="AcceptDialog" parent="." unique_id=1551116217]
+oversampling_override = 1.0
+title = "Информация"

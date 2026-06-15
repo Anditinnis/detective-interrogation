@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://b5a03rbeunycr"]
+
+[sub_resource type="GDScript" id="GDScript_dv2o8"]
+script/source = "# interrogation_first_person.gd
+extends Control
+
+@onready var suspect_sprite = $SuspectSprite
+@onready var suspect_animation = $SuspectSprite/AnimationPlayer
+@onready var stress_bar = $UI/StressBar
+@onready var trust_bar = $UI/TrustBar
+@onready var emotion_icon = $UI/EmotionIcon
+@onready var dialogue_text = $UI/DialogueBox/RichTextLabel
+@onready var options_container = $UI/OptionsContainer
+@onready var case_file = $UI/CaseFile
+@onready var desk_overlay = $DeskOverlay  # Эффект стола на переднем плане
+
+var current_stress = 30
+var current_trust = 50
+var current_emotion = \"neutral\"
+var interrogation_active = true
+
+func _ready():
+	# Настройка интерфейса от первого лица
+	setup_first_person_view()
+	
+	# Начальные значения
+	update_bars(current_trust, current_stress)
+	update_emotion(\"neutral\")
+	
+	# Показываем стартовый текст
+	show_start_dialogue()
+
+func setup_first_person_view():
+	# Эффект \"руки на столе\" (опционально)
+	var hands = preload(\"res://assets/ui/hands_on_table.png\")
+	if hands:
+		desk_overlay.texture = hands
+	
+	# Настройка размера под экран
+	var screen_size = get_viewport().get_visible_rect().size
+	desk_overlay.size = screen_size
+
+func show_start_dialogue():
+	dialogue_text.text = \"[center]Вы садитесь за стол напротив подозреваемого.\\nОн выглядит напуганным и опускает глаза.[/center]\"
+	
+	await get_tree().create_timer(2.0).timeout
+	
+	start_interrogation_loop()
+
+func start_interrogation_loop():
+	# Первый вопрос
+	show_question(\"Что ты знаешь о пропаже?\", [
+		{\"text\": \"📋 Спокойно: Расскажи, что случилось\", \"tactic\": \"calm\", \"effect\": {\"trust\": 5, \"stress\": -5}},
+		{\"text\": \"⚠️ Строго: Говори правду!\", \"tactic\": \"pressure\", \"effect\": {\"trust\": -5, \"stress\": 15}},
+		{\"text\": \"🔴 Агрессивно: Не ври мне!\", \"tactic\": \"aggressive\", \"effect\": {\"trust\": -15, \"stress\": 25}},
+		{\"text\": \"📁 Предъявить улику\", \"tactic\": \"evidence\", \"effect\": {\"trust\": 10, \"stress\": 10}}
+	])
+
+func show_question(text: String, options: Array):
+	dialogue_text.text = text
+	clear_options()
+	
+	for i in range(options.size()):
+		var opt = options[i]
+		var button = Button.new()
+		button.text = opt[\"text\"]
+		button.pressed.connect(_on_option_selected.bind(i, opt))
+		
+		# Стилизация кнопок
+		if opt.has(\"tactic\"):
+			match opt[\"tactic\"]:
+				\"calm\":
+					button.add_theme_color_override(\"font_color\", Color(0.3, 0.8, 0.3))
+				\"pressure\":
+					button.add_theme_color_override(\"font_color\", Color(0.9, 0.6, 0.2))
+				\"aggressive\":
+					button.add_theme_color_override(\"font_color\", Color(0.9, 0.2, 0.2))
+				\"evidence\":
+					button.add_theme_color_override(\"font_color\", Color(0.3, 0.5, 0.9))
+		
+		options_container.add_child(button)
+
+func clear_options():
+	for child in options_container.get_children():
+		child.queue_free()
+
+func _on_option_selected(index: int, option: Dictionary):
+	# Блокируем кнопки
+	for child in options_container.get_children():
+		child.disabled = true
+	
+	# Применяем эффекты
+	if option.has(\"effect\"):
+		current_trust += option.effect.get(\"trust\", 0)
+		current_stress += option.effect.get(\"stress\", 0)
+		
+		# Ограничиваем значения
+		current_trust = clamp(current_trust, 0, 100)
+		current_stress = clamp(current_stress, 0, 100)
+		
+		# Обновляем UI с анимацией
+		update_bars(current_trust, current_stress)
+	
+	# Обновляем эмоцию
+	update_emotion_by_state()
+	
+	# Ответ подозреваемого
+	await show_suspect_response(option)
+	
+	# Продолжаем допрос или заканчиваем
+	check_interrogation_end()
+
+func show_suspect_response(option: Dictionary):
+	var response = get_response_by_tactic(option.get(\"tactic\", \"calm\"))
+	
+	# Анимация речи подозреваемого
+	suspect_animation.play(\"talk\")
+	dialogue_text.text = \"[color=yellow]Максим:[/color] \" + response
+	await get_tree().create_timer(2.0).timeout
+	suspect_animation.play(\"idle\")
+	
+	return true
+
+func get_response_by_tactic(tactic: String) -> String:
+	var responses = {
+		\"calm\": \"Я... я ничего не знаю... Мы просто гуляли...\",
+		\"pressure\": \"Я не вру! Честно! Я ничего не делал!\",
+		\"aggressive\": \"Не кричите на меня! Я и так боюсь!\",
+		\"evidence\": \"Откуда у вас это? Ладно... я скажу правду...\"
+	}
+	return responses.get(tactic, \"Я не знаю...\")
+
+func update_bars(trust: int, stress: int):
+	# Плавная анимация шкал
+	var tween_trust = create_tween()
+	tween_trust.tween_property(trust_bar, \"value\", trust, 0.3)
+	
+	var tween_stress = create_tween()
+	tween_stress.tween_property(stress_bar, \"value\", stress, 0.3)
+	
+	# Цвет шкалы стресса
+	if stress > 70:
+		stress_bar.modulate = Color.RED
+	elif stress > 40:
+		stress_bar.modulate = Color.YELLOW
+	else:
+		stress_bar.modulate = Color.GREEN
+
+func update_emotion_by_state():
+	var emotion = \"neutral\"
+	
+	if current_stress > 80:
+		emotion = \"panic\"
+	elif current_stress > 60:
+		emotion = \"fear\"
+	elif current_stress > 30:
+		if current_trust < 30:
+			emotion = \"angry\"
+		else:
+			emotion = \"worry\"
+	else:
+		if current_trust > 70:
+			emotion = \"relief\"
+	
+	update_emotion(emotion)
+
+func update_emotion(emotion: String):
+	current_emotion = emotion
+	
+	var emotion_textures = {
+		\"neutral\": preload(\"res://assets/emotions/neutral.png\"),
+		\"worry\": preload(\"res://assets/emotions/worry.png\"),
+		\"fear\": preload(\"res://assets/emotions/fear.png\"),
+		\"panic\": preload(\"res://assets/emotions/panic.png\"),
+		\"angry\": preload(\"res://assets/emotions/angry.png\"),
+		\"relief\": preload(\"res://assets/emotions/relief.png\")
+	}
+	
+	if emotion_textures.has(emotion):
+		emotion_icon.texture = emotion_textures[emotion]
+		
+		# Анимация появления иконки
+		var tween = create_tween()
+		emotion_icon.scale = Vector2(0, 0)
+		tween.tween_property(emotion_icon, \"scale\", Vector2(1, 1), 0.2)
+	
+	# Анимация спрайта подозреваемого
+	match emotion:
+		\"worry\":
+			suspect_animation.play(\"look_down\")
+		\"fear\":
+			suspect_animation.play(\"shiver\")
+		\"panic\":
+			suspect_animation.play(\"cover_face\")
+		\"angry\":
+			suspect_animation.play(\"clench_fist\")
+		\"relief\":
+			suspect_animation.play(\"sigh\")
+		_:
+			suspect_animation.play(\"idle\")
+
+func check_interrogation_end():
+	# Проверка условий окончания допроса
+	if current_stress >= 100:
+		end_interrogation(\"panic\", \"Подозреваемый впал в панику и ничего не говорит!\")
+	elif current_trust >= 100:
+		end_interrogation(\"success\", \"Подозреваемый полностью доверяет вам и рассказывает правду!\")
+	elif current_trust <= 0:
+		end_interrogation(\"fail\", \"Подозреваемый отказывается сотрудничать!\")
+
+func end_interrogation(result: String, message: String):
+	interrogation_active = false
+	dialogue_text.text = \"[center]\" + message + \"[/center]\"
+	clear_options()
+	
+	# Кнопка выхода
+	var exit_button = Button.new()
+	exit_button.text = \"Выйти из камеры\"
+	exit_button.pressed.connect(_exit_interrogation)
+	options_container.add_child(exit_button)
+
+func _exit_interrogation():
+	# Возвращаем игрока в обычный режим
+	var fade_rect = get_node(\"/root/GameUI/FadeRect\")
+	if fade_rect:
+		var tween = create_tween()
+		tween.tween_property(fade_rect, \"modulate:a\", 1.0, 0.5)
+		await tween.finished
+	
+	# Возвращаемся в основную сцену
+	get_tree().current_scene.remove_child(self)
+	queue_free()
+	
+	# Показываем игрока
+	var player = get_node(\"/root/Game/Player\")
+	if player:
+		player.visible = true
+		player.can_move = true"
+
+[node name="FirstPersonInterrogation" type="Control" unique_id=1890162693]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_dv2o8")

@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://b45giwr6l6ktu"]
+
+[ext_resource type="Script" uid="uid://yay7b3u4ppg6" path="res://scripts/menu.gd" id="1_vjb58"]
+[ext_resource type="Texture2D" uid="uid://dcy48outt74a0" path="res://assets/Table.png" id="2_mhnvy"]
+[ext_resource type="FontFile" uid="uid://m8xyyyn8nkxi" path="res://assets/font/Minecraft Rus/minecraft.ttf" id="2_ouk20"]
+[ext_resource type="Texture2D" uid="uid://c6mvguhhut3vd" path="res://assets/ui/ui.png" id="3_con2f"]
+[ext_resource type="Texture2D" uid="uid://b6c5m11lur2lt" path="res://assets/ui/кнопка.png" id="5_4ytvr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4hy44"]
+texture = ExtResource("3_con2f")
+region_rect = Rect2(0, 65, 96, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g3eks"]
+texture = ExtResource("5_4ytvr")
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=240919238]
+script = ExtResource("1_vjb58")
+
+[node name="MenuUI" type="Control" parent="." unique_id=752631074]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 480.0
+offset_bottom = 270.0
+
+[node name="ColorRect" type="ColorRect" parent="MenuUI" unique_id=2085111611]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 272.0
+
+[node name="Table" type="Sprite2D" parent="MenuUI/ColorRect" unique_id=884131593]
+position = Vector2(240, 135.99998)
+scale = Vector2(1, 1.0666666)
+texture = ExtResource("2_mhnvy")
+
+[node name="ContinueButton" type="Button" parent="MenuUI/ColorRect" unique_id=1493712326]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 0
+offset_left = 88.0
+offset_top = 40.0
+offset_right = 214.66669
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ouk20")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_4hy44")
+text = "Продолжить"
+
+[node name="NewGameButton" type="Button" parent="MenuUI/ColorRect" unique_id=717264708]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 0
+offset_left = 88.0
+offset_top = 88.0
+offset_right = 214.66667
+offset_bottom = 128.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ouk20")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_4hy44")
+text = "Играть"
+
+[node name="SettingsButton" type="Button" parent="MenuUI/ColorRect" unique_id=177168670]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 0
+offset_left = 224.0
+offset_top = 88.0
+offset_right = 350.6667
+offset_bottom = 128.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ouk20")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_4hy44")
+text = "Настройки"
+
+[node name="QuitButton" type="Button" parent="MenuUI/ColorRect" unique_id=1669263984]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 0
+offset_left = 224.0
+offset_top = 136.0
+offset_right = 350.6667
+offset_bottom = 176.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ouk20")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_4hy44")
+text = "Выход"
+
+[node name="LoadGameButton" type="Button" parent="MenuUI/ColorRect" unique_id=1826815232]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 136.0
+offset_right = 214.66669
+offset_bottom = 176.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ouk20")
+theme_override_styles/normal = SubResource("StyleBoxTexture_g3eks")
+text = "Сохранение"
+
+[connection signal="pressed" from="MenuUI/ColorRect/NewGameButton" to="." method="_on_new_game_button_pressed"]

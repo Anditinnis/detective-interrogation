@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://c7axfl1x0bpon"]
+
+[ext_resource type="Script" uid="uid://b1r8vyovtf35h" path="res://scripts/settings.gd" id="1_r6d6q"]
+[ext_resource type="FontFile" uid="uid://m8xyyyn8nkxi" path="res://assets/font/Minecraft Rus/minecraft.ttf" id="2_6wm04"]
+[ext_resource type="Texture2D" uid="uid://b6c5m11lur2lt" path="res://assets/ui/кнопка.png" id="3_6wm04"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f4mfi"]
+texture = ExtResource("3_6wm04")
+
+[node name="Settings" type="Control" unique_id=590736015]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r6d6q")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1631773689]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=338697151]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TabContainer" type="TabContainer" parent="Panel" unique_id=539543945]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -214.5
+offset_top = -126.0
+offset_right = 214.5
+offset_bottom = 126.0
+grow_horizontal = 2
+grow_vertical = 2
+current_tab = 0
+
+[node name="AudioTab" type="Control" parent="Panel/TabContainer" unique_id=714809746]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="MusicValue" type="Label" parent="Panel/TabContainer/AudioTab" unique_id=2047698665]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 24.5
+offset_top = -80.5
+offset_right = 98.5
+offset_bottom = -57.5
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_6wm04")
+text = "Музыка"
+
+[node name="MusicSlider" type="HSlider" parent="Panel/TabContainer/AudioTab" unique_id=740183395]
+layout_mode = 0
+offset_left = 23.5
+offset_top = 54.0
+offset_right = 151.0
+offset_bottom = 70.0
+
+[node name="SFXValue" type="Label" parent="Panel/TabContainer/AudioTab" unique_id=1600316266]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 21.5
+offset_top = -15.5
+offset_right = 84.5
+offset_bottom = 7.5
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_6wm04")
+text = "Звуки"
+
+[node name="SFXSlider" type="HSlider" parent="Panel/TabContainer/AudioTab" unique_id=1743035184]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 120.0
+offset_right = 142.5
+offset_bottom = 139.3561
+
+[node name="VideoTab" type="Control" parent="Panel/TabContainer" unique_id=2133024908]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Label" type="Label" parent="Panel/TabContainer/VideoTab" unique_id=836024371]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 18.5
+offset_top = -94.5
+offset_right = 92.5
+offset_bottom = -71.5
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_6wm04")
+text = "Разрешение"
+
+[node name="OptionButton" type="OptionButton" parent="Panel/TabContainer/VideoTab" unique_id=156528161]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 38.0
+offset_right = 141.5
+offset_bottom = 58.0
+
+[node name="Label2" type="Label" parent="Panel/TabContainer/VideoTab" unique_id=2076722755]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 18.5
+offset_top = -42.5
+offset_right = 138.5
+offset_bottom = -19.5
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_6wm04")
+text = "Полный экран"
+
+[node name="FullscreenCheckBox" type="CheckBox" parent="Panel/TabContainer/VideoTab" unique_id=674846183]
+layout_mode = 0
+offset_left = 12.5
+offset_top = 86.0
+offset_right = 36.5
+offset_bottom = 110.0
+
+[node name="Label3" type="Label" parent="Panel/TabContainer/VideoTab" unique_id=1582092098]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 185.5
+offset_top = -94.5
+offset_right = 245.5
+offset_bottom = -78.5
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_6wm04")
+text = "VSync"
+
+[node name="VSyncCheckBox" type="CheckBox" parent="Panel/TabContainer/VideoTab" unique_id=952804023]
+layout_mode = 0
+offset_left = 183.5
+offset_top = 35.0
+offset_right = 207.5
+offset_bottom = 59.0
+
+[node name="GameTab" type="Control" parent="Panel/TabContainer" unique_id=941714811]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Label2" type="Label" parent="Panel/TabContainer/GameTab" unique_id=803489282]
+layout_mode = 0
+offset_left = 19.5
+offset_top = 89.0
+offset_right = 117.5
+offset_bottom = 112.0
+theme_override_fonts/font = ExtResource("2_6wm04")
+text = "Субтитры"
+
+[node name="LanguageOptionButton" type="OptionButton" parent="Panel/TabContainer/GameTab" unique_id=484186006]
+layout_mode = 0
+offset_left = 19.5
+offset_top = 56.0
+offset_right = 51.5
+offset_bottom = 76.0
+
+[node name="Label" type="Label" parent="Panel/TabContainer/GameTab" unique_id=948861828]
+layout_mode = 0
+offset_left = 19.5
+offset_top = 27.0
+offset_right = 69.5
+offset_bottom = 50.0
+theme_override_fonts/font = ExtResource("2_6wm04")
+text = "Язык"
+
+[node name="SubtitlesCheckBox" type="CheckBox" parent="Panel/TabContainer/GameTab" unique_id=1739333793]
+layout_mode = 0
+offset_left = 16.5
+offset_top = 117.0
+offset_right = 40.5
+offset_bottom = 141.0
+
+[node name="SaveButton" type="Button" parent="Panel" unique_id=641382150]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 208.0
+offset_right = 168.0
+offset_bottom = 254.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_6wm04")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxTexture_f4mfi")
+text = "💾 СОХРАНИТЬ"
+
+[node name="DefaultButton" type="Button" parent="Panel" unique_id=431657008]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 208.0
+offset_right = 328.5
+offset_bottom = 254.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_6wm04")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxTexture_f4mfi")
+text = "↺ ПО УМОЛЧАНИЮ"
+
+[node name="CloseButton" type="Button" parent="Panel" unique_id=488905503]
+layout_mode = 0
+offset_left = 331.0
+offset_top = 208.0
+offset_right = 449.0
+offset_bottom = 254.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_6wm04")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxTexture_f4mfi")
+text = "✖ ЗАКРЫТЬ"

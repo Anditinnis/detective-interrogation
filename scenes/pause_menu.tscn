@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://c3tyl0cjd51mh"]
+
+[ext_resource type="Script" uid="uid://c0ytel3af8wl7" path="res://scripts/pause_menu.gd" id="1_hdmo1"]
+[ext_resource type="FontFile" uid="uid://m8xyyyn8nkxi" path="res://assets/font/Minecraft Rus/minecraft.ttf" id="2_nwcfo"]
+[ext_resource type="Texture2D" uid="uid://c6mvguhhut3vd" path="res://assets/ui/ui.png" id="3_kukqi"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5d2l8"]
+texture = ExtResource("3_kukqi")
+region_rect = Rect2(0, 32, 64, 32)
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=649358257]
+script = ExtResource("1_hdmo1")
+
+[node name="MenuPanel" type="Panel" parent="." unique_id=1602400205]
+offset_right = 482.0
+offset_bottom = 272.0
+
+[node name="QuitButton" type="Button" parent="MenuPanel" unique_id=689844144]
+z_index = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 200.0
+offset_right = 168.0
+offset_bottom = 256.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_5d2l8")
+text = "Выход"
+
+[node name="ContinueButton" type="Button" parent="MenuPanel" unique_id=653366037]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 168.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_5d2l8")
+text = "Продолжить  "
+
+[node name="SaveButton" type="Button" parent="MenuPanel" unique_id=41695492]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 136.0
+offset_right = 168.0
+offset_bottom = 192.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_5d2l8")
+text = "Сохранить  "
+
+[node name="SettingsButton" type="Button" parent="MenuPanel" unique_id=1208484703]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 72.0
+offset_right = 168.0
+offset_bottom = 128.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_nwcfo")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_5d2l8")
+text = "Настройки  "

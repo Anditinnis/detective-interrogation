@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://c7tfln0nvuo04"]
+
+[ext_resource type="Script" uid="uid://d4l6bw66nxdsj" path="res://office.gd" id="1_g3mwp"]
+[ext_resource type="PackedScene" uid="uid://clbupvshy72vf" path="res://assets/characters/detective/cat.tscn" id="1_u52ul"]
+[ext_resource type="Texture2D" uid="uid://x4bggg0fyavc" path="res://assets/backgrounds/Office.png" id="1_w8frs"]
+[ext_resource type="PackedScene" uid="uid://c3tyl0cjd51mh" path="res://scenes/pause_menu.tscn" id="4_0b4ue"]
+[ext_resource type="Script" uid="uid://denuf8d3m8bmm" path="res://scripts/door.gd" id="4_qphb6"]
+[ext_resource type="Script" uid="uid://cti7fj5eal5yn" path="res://scenes/camera.gd" id="6_hub07"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmddn"]
+size = Vector2(20, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gdafm"]
+size = Vector2(1401.5, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obs"]
+size = Vector2(60, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_int"]
+size = Vector2(60, 100)
+
+[node name="Office" type="Node2D" unique_id=398765878]
+script = ExtResource("1_g3mwp")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=754448914]
+position = Vector2(233, 140)
+position_smoothing_enabled = true
+script = ExtResource("6_hub07")
+
+[node name="Office" type="Sprite2D" parent="." unique_id=467480313]
+position = Vector2(687, 133)
+texture = ExtResource("1_w8frs")
+
+[node name="Cat" parent="." unique_id=720827237 instance=ExtResource("1_u52ul")]
+position = Vector2(0, 70)
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1673298398]
+position = Vector2(-33, 315)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=2109773392]
+position = Vector2(40, -133)
+shape = SubResource("RectangleShape2D_fmddn")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=1626034781]
+position = Vector2(999, 315)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1461997440]
+position = Vector2(166, -96)
+shape = SubResource("RectangleShape2D_fmddn")
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1278507470]
+position = Vector2(483, 375)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Floor" unique_id=1575431496]
+position = Vector2(210, -221)
+shape = SubResource("RectangleShape2D_gdafm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=766471872]
+position = Vector2(206, -143)
+shape = SubResource("RectangleShape2D_gdafm")
+
+[node name="ObservationDoor" type="Area2D" parent="." unique_id=815534317]
+position = Vector2(300, 120)
+script = ExtResource("4_qphb6")
+next_scene_path = "uid://dt5jtgxgemdxd"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ObservationDoor" unique_id=1701965435]
+position = Vector2(681, 59)
+shape = SubResource("RectangleShape2D_obs")
+
+[node name="Label" type="Label" parent="ObservationDoor" unique_id=1616039270]
+offset_left = 687.0
+offset_top = 16.0
+offset_right = 805.0
+offset_bottom = 39.0
+text = "E - Observation"
+
+[node name="Sprite2D" type="Sprite2D" parent="ObservationDoor" unique_id=284431068]
+
+[node name="StreetDoorSpawn" type="Marker2D" parent="." unique_id=454736430]
+position = Vector2(6, 195)
+
+[node name="ObservationDoorSpawn" type="Marker2D" parent="." unique_id=301759329]
+position = Vector2(1086, 201)
+
+[node name="InterrogationDoorSpawn" type="Marker2D" parent="." unique_id=1762498486]
+position = Vector2(980, 199)
+
+[node name="InterrogationDoor" type="Area2D" parent="." unique_id=1374371851]
+position = Vector2(780, 120)
+script = ExtResource("4_qphb6")
+next_scene_path = "uid://r31cqa8mwq03"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InterrogationDoor" unique_id=874131263]
+position = Vector2(307, 54)
+shape = SubResource("RectangleShape2D_int")
+
+[node name="Label" type="Label" parent="InterrogationDoor" unique_id=636028898]
+offset_left = 302.0
+offset_top = 16.0
+offset_right = 432.0
+offset_bottom = 66.0
+text = "E - Interrogation"
+
+[node name="Sprite2D" type="Sprite2D" parent="InterrogationDoor" unique_id=127253945]
+
+[node name="CanvasLayer" parent="." unique_id=649358257 instance=ExtResource("4_0b4ue")]
+
+[node name="StreetDoor" type="Area2D" parent="." unique_id=926392468]
+script = ExtResource("4_qphb6")
+next_scene_path = "uid://cpqa2g7x4oyql"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StreetDoor" unique_id=1247582484]
+position = Vector2(-11, 216)
+shape = SubResource("RectangleShape2D_obs")
+
+[node name="Label" type="Label" parent="StreetDoor" unique_id=642730851]
+offset_left = 12.0
+offset_top = 153.0
+offset_right = 82.0
+offset_bottom = 176.0
+text = "E - Street"
+
+[node name="Sprite2D" type="Sprite2D" parent="StreetDoor" unique_id=320228925]
